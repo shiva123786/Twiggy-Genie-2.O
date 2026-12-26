@@ -1,12 +1,77 @@
 # Architecture
 
+# Twiggy Genie – System Architecture
+
+```mermaid
+flowchart TB
+    subgraph CLIENTS["CLIENT LAYER"]
+        B["Browser"]
+        C["Claude Desktop"]
+        CUR["Cursor"]
+        H["Hidden Tests"]
+    end
+
+    subgraph APP["APPLICATION LAYER"]
+        API["REST API<br/>/api/*"]
+        GENIE["Genie AI Agent<br/>Offline Planner"]
+        SSE["Server-Sent Events<br/>/api/events"]
+    end
+
+    subgraph MCP["MCP COMMUNICATION"]
+        MCPCLIENT["MCP Client"]
+        MCPSERVER["MCP Server<br/>/mcp"]
+    end
+
+    subgraph CORE["SHARED BUSINESS LOGIC"]
+        ENGINE["core.js<br/>Business Rule Engine"]
+        SAFETY["Safety and Validation"]
+        ORDER["Cart and Order Processing"]
+    end
+
+    DB[("SQLite Database")]
+
+    B --> API
+    B --> GENIE
+    B --> SSE
+
+    C -->|"Bearer Token"| MCPSERVER
+    CUR -->|"Bearer Token"| MCPSERVER
+    H -->|"Bearer Token"| MCPSERVER
+
+    GENIE -->|"MCP over HTTP"| MCPCLIENT
+    MCPCLIENT --> MCPSERVER
+
+    API --> ENGINE
+    MCPSERVER --> ENGINE
+
+    ENGINE --> SAFETY
+    ENGINE --> ORDER
+
+    SAFETY --> DB
+    ORDER --> DB
+
+    DB -.->|"Cart and Order Updates"| SSE
 ```
- Claude Desktop / Cursor / hidden tests ──┐
-                                          ▼  Bearer <token>
- Browser ── /api/genie/chat (SSE) ─▶ Genie ──MCP over HTTP──▶  /mcp  ─▶  core.js ─▶ SQLite
-        ◀─ /api/events (SSE: cart, order)                       ▲          (all rules)
-        ── /api/* REST ─────────────────────────────────────────┘
-```
+
+## Architecture Description
+
+1. **Browser Layer:** Users interact with the food-ordering application through the browser.
+2. **Genie AI Agent:** Uses the offline planner to understand food requests without requiring an external LLM API key.
+3. **MCP Layer:** Allows Claude Desktop, Cursor, and hidden tests to communicate with the application using Bearer-token authentication.
+4. **REST API:** Handles authentication, restaurant search, cart management, and order operations.
+5. **Shared Business Logic:** `core.js` centralizes business rules, validation, and order processing.
+6. **Database Layer:** SQLite stores user information, restaurants, dishes, carts, confirmations, and orders.
+7. **Real-Time Communication:** SSE provides cart and order updates to the browser.
+
+## Development Configuration
+
+- AI Planner: Offline deterministic planner
+- External LLM API Key: Not required
+- Backend: Node.js and Express
+- Database: SQLite
+- MCP Communication: MCP over HTTP
+- Authentication: Bearer Token
+- Real-Time Updates: Server-Sent Events
 
 **One rule engine.** `core.js` holds every business rule. REST, MCP and Genie are thin layers over it, so a guardrail written once protects every client, including assistants we don't control.
 
