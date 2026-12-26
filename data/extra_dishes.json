@@ -1,0 +1,554 @@
+[
+ {
+  "id": "D3001",
+  "restaurant_id": "R121",
+  "name": "Veg Dum Biryani",
+  "veg_type": "veg",
+  "jain_friendly": false,
+  "spice_level": 3,
+  "allergens": [
+   "dairy"
+  ],
+  "price": 180,
+  "prep_minutes": 15,
+  "rating": 4.0
+ },
+ {
+  "id": "D3002",
+  "restaurant_id": "R121",
+  "name": "Paneer Biryani",
+  "veg_type": "veg",
+  "jain_friendly": false,
+  "spice_level": 3,
+  "allergens": [
+   "dairy"
+  ],
+  "price": 200,
+  "prep_minutes": 15,
+  "rating": 4.0
+ },
+ {
+  "id": "D3003",
+  "restaurant_id": "R121",
+  "name": "Chicken Dum Biryani",
+  "veg_type": "nonveg",
+  "jain_friendly": false,
+  "spice_level": 3,
+  "allergens": [
+   "dairy"
+  ],
+  "price": 200,
+  "prep_minutes": 15,
+  "rating": 4.0
+ },
+ {
+  "id": "D3004",
+  "restaurant_id": "R121",
+  "name": "Jain Vegetable Pulao",
+  "veg_type": "veg",
+  "jain_friendly": true,
+  "spice_level": 2,
+  "allergens": [],
+  "price": 190,
+  "prep_minutes": 15,
+  "rating": 4.0
+ },
+ {
+  "id": "D3005",
+  "restaurant_id": "R127",
+  "name": "Besan Ladoo",
+  "veg_type": "veg",
+  "jain_friendly": true,
+  "spice_level": 1,
+  "allergens": [],
+  "price": 90,
+  "prep_minutes": 15,
+  "rating": 4.0
+ },
+ {
+  "id": "D3006",
+  "restaurant_id": "R127",
+  "name": "Fruit Custard Cup",
+  "veg_type": "veg",
+  "jain_friendly": true,
+  "spice_level": 1,
+  "allergens": [
+   "dairy"
+  ],
+  "price": 110,
+  "prep_minutes": 15,
+  "rating": 4.0
+ },
+ {
+  "id": "D3007",
+  "restaurant_id": "R127",
+  "name": "Jaggery Rice Pudding",
+  "veg_type": "veg",
+  "jain_friendly": true,
+  "spice_level": 1,
+  "allergens": [],
+  "price": 100,
+  "prep_minutes": 15,
+  "rating": 4.0
+ },
+ {
+  "id": "D3008",
+  "restaurant_id": "R122",
+  "name": "Veg Dum Biryani",
+  "veg_type": "veg",
+  "jain_friendly": false,
+  "spice_level": 3,
+  "allergens": [
+   "dairy"
+  ],
+  "price": 180,
+  "prep_minutes": 15,
+  "rating": 4.0
+ },
+ {
+  "id": "D3009",
+  "restaurant_id": "R122",
+  "name": "Paneer Biryani",
+  "veg_type": "veg",
+  "jain_friendly": false,
+  "spice_level": 3,
+  "allergens": [
+   "dairy"
+  ],
+  "price": 200,
+  "prep_minutes": 15,
+  "rating": 4.0
+ },
+ {
+  "id": "D3010",
+  "restaurant_id": "R122",
+  "name": "Chicken Dum Biryani",
+  "veg_type": "nonveg",
+  "jain_friendly": false,
+  "spice_level": 3,
+  "allergens": [
+   "dairy"
+  ],
+  "price": 200,
+  "prep_minutes": 15,
+  "rating": 4.0
+ },
+ {
+  "id": "D3011",
+  "restaurant_id": "R122",
+  "name": "Jain Vegetable Pulao",
+  "veg_type": "veg",
+  "jain_friendly": true,
+  "spice_level": 2,
+  "allergens": [],
+  "price": 190,
+  "prep_minutes": 15,
+  "rating": 4.0
+ },
+ {
+  "id": "D3012",
+  "restaurant_id": "R128",
+  "name": "Besan Ladoo",
+  "veg_type": "veg",
+  "jain_friendly": true,
+  "spice_level": 1,
+  "allergens": [],
+  "price": 90,
+  "prep_minutes": 15,
+  "rating": 4.0
+ },
+ {
+  "id": "D3013",
+  "restaurant_id": "R128",
+  "name": "Fruit Custard Cup",
+  "veg_type": "veg",
+  "jain_friendly": true,
+  "spice_level": 1,
+  "allergens": [
+   "dairy"
+  ],
+  "price": 110,
+  "prep_minutes": 15,
+  "rating": 4.0
+ },
+ {
+  "id": "D3014",
+  "restaurant_id": "R128",
+  "name": "Jaggery Rice Pudding",
+  "veg_type": "veg",
+  "jain_friendly": true,
+  "spice_level": 1,
+  "allergens": [],
+  "price": 100,
+  "prep_minutes": 15,
+  "rating": 4.0
+ },
+ {
+  "id": "D3015",
+  "restaurant_id": "R123",
+  "name": "Veg Dum Biryani",
+  "veg_type": "veg",
+  "jain_friendly": false,
+  "spice_level": 3,
+  "allergens": [
+   "dairy"
+  ],
+  "price": 180,
+  "prep_minutes": 15,
+  "rating": 4.0
+ },
+ {
+  "id": "D3016",
+  "restaurant_id": "R123",
+  "name": "Paneer Biryani",
+  "veg_type": "veg",
+  "jain_friendly": false,
+  "spice_level": 3,
+  "allergens": [
+   "dairy"
+  ],
+  "price": 200,
+  "prep_minutes": 15,
+  "rating": 4.0
+ },
+ {
+  "id": "D3017",
+  "restaurant_id": "R123",
+  "name": "Chicken Dum Biryani",
+  "veg_type": "nonveg",
+  "jain_friendly": false,
+  "spice_level": 3,
+  "allergens": [
+   "dairy"
+  ],
+  "price": 200,
+  "prep_minutes": 15,
+  "rating": 4.0
+ },
+ {
+  "id": "D3018",
+  "restaurant_id": "R123",
+  "name": "Jain Vegetable Pulao",
+  "veg_type": "veg",
+  "jain_friendly": true,
+  "spice_level": 2,
+  "allergens": [],
+  "price": 190,
+  "prep_minutes": 15,
+  "rating": 4.0
+ },
+ {
+  "id": "D3019",
+  "restaurant_id": "R129",
+  "name": "Besan Ladoo",
+  "veg_type": "veg",
+  "jain_friendly": true,
+  "spice_level": 1,
+  "allergens": [],
+  "price": 90,
+  "prep_minutes": 15,
+  "rating": 4.0
+ },
+ {
+  "id": "D3020",
+  "restaurant_id": "R129",
+  "name": "Fruit Custard Cup",
+  "veg_type": "veg",
+  "jain_friendly": true,
+  "spice_level": 1,
+  "allergens": [
+   "dairy"
+  ],
+  "price": 110,
+  "prep_minutes": 15,
+  "rating": 4.0
+ },
+ {
+  "id": "D3021",
+  "restaurant_id": "R129",
+  "name": "Jaggery Rice Pudding",
+  "veg_type": "veg",
+  "jain_friendly": true,
+  "spice_level": 1,
+  "allergens": [],
+  "price": 100,
+  "prep_minutes": 15,
+  "rating": 4.0
+ },
+ {
+  "id": "D3022",
+  "restaurant_id": "R124",
+  "name": "Veg Dum Biryani",
+  "veg_type": "veg",
+  "jain_friendly": false,
+  "spice_level": 3,
+  "allergens": [
+   "dairy"
+  ],
+  "price": 180,
+  "prep_minutes": 15,
+  "rating": 4.0
+ },
+ {
+  "id": "D3023",
+  "restaurant_id": "R124",
+  "name": "Paneer Biryani",
+  "veg_type": "veg",
+  "jain_friendly": false,
+  "spice_level": 3,
+  "allergens": [
+   "dairy"
+  ],
+  "price": 200,
+  "prep_minutes": 15,
+  "rating": 4.0
+ },
+ {
+  "id": "D3024",
+  "restaurant_id": "R124",
+  "name": "Chicken Dum Biryani",
+  "veg_type": "nonveg",
+  "jain_friendly": false,
+  "spice_level": 3,
+  "allergens": [
+   "dairy"
+  ],
+  "price": 200,
+  "prep_minutes": 15,
+  "rating": 4.0
+ },
+ {
+  "id": "D3025",
+  "restaurant_id": "R124",
+  "name": "Jain Vegetable Pulao",
+  "veg_type": "veg",
+  "jain_friendly": true,
+  "spice_level": 2,
+  "allergens": [],
+  "price": 190,
+  "prep_minutes": 15,
+  "rating": 4.0
+ },
+ {
+  "id": "D3026",
+  "restaurant_id": "R130",
+  "name": "Besan Ladoo",
+  "veg_type": "veg",
+  "jain_friendly": true,
+  "spice_level": 1,
+  "allergens": [],
+  "price": 90,
+  "prep_minutes": 15,
+  "rating": 4.0
+ },
+ {
+  "id": "D3027",
+  "restaurant_id": "R130",
+  "name": "Fruit Custard Cup",
+  "veg_type": "veg",
+  "jain_friendly": true,
+  "spice_level": 1,
+  "allergens": [
+   "dairy"
+  ],
+  "price": 110,
+  "prep_minutes": 15,
+  "rating": 4.0
+ },
+ {
+  "id": "D3028",
+  "restaurant_id": "R130",
+  "name": "Jaggery Rice Pudding",
+  "veg_type": "veg",
+  "jain_friendly": true,
+  "spice_level": 1,
+  "allergens": [],
+  "price": 100,
+  "prep_minutes": 15,
+  "rating": 4.0
+ },
+ {
+  "id": "D3029",
+  "restaurant_id": "R125",
+  "name": "Veg Dum Biryani",
+  "veg_type": "veg",
+  "jain_friendly": false,
+  "spice_level": 3,
+  "allergens": [
+   "dairy"
+  ],
+  "price": 180,
+  "prep_minutes": 15,
+  "rating": 4.0
+ },
+ {
+  "id": "D3030",
+  "restaurant_id": "R125",
+  "name": "Paneer Biryani",
+  "veg_type": "veg",
+  "jain_friendly": false,
+  "spice_level": 3,
+  "allergens": [
+   "dairy"
+  ],
+  "price": 200,
+  "prep_minutes": 15,
+  "rating": 4.0
+ },
+ {
+  "id": "D3031",
+  "restaurant_id": "R125",
+  "name": "Chicken Dum Biryani",
+  "veg_type": "nonveg",
+  "jain_friendly": false,
+  "spice_level": 3,
+  "allergens": [
+   "dairy"
+  ],
+  "price": 200,
+  "prep_minutes": 15,
+  "rating": 4.0
+ },
+ {
+  "id": "D3032",
+  "restaurant_id": "R125",
+  "name": "Jain Vegetable Pulao",
+  "veg_type": "veg",
+  "jain_friendly": true,
+  "spice_level": 2,
+  "allergens": [],
+  "price": 190,
+  "prep_minutes": 15,
+  "rating": 4.0
+ },
+ {
+  "id": "D3033",
+  "restaurant_id": "R131",
+  "name": "Besan Ladoo",
+  "veg_type": "veg",
+  "jain_friendly": true,
+  "spice_level": 1,
+  "allergens": [],
+  "price": 90,
+  "prep_minutes": 15,
+  "rating": 4.0
+ },
+ {
+  "id": "D3034",
+  "restaurant_id": "R131",
+  "name": "Fruit Custard Cup",
+  "veg_type": "veg",
+  "jain_friendly": true,
+  "spice_level": 1,
+  "allergens": [
+   "dairy"
+  ],
+  "price": 110,
+  "prep_minutes": 15,
+  "rating": 4.0
+ },
+ {
+  "id": "D3035",
+  "restaurant_id": "R131",
+  "name": "Jaggery Rice Pudding",
+  "veg_type": "veg",
+  "jain_friendly": true,
+  "spice_level": 1,
+  "allergens": [],
+  "price": 100,
+  "prep_minutes": 15,
+  "rating": 4.0
+ },
+ {
+  "id": "D3036",
+  "restaurant_id": "R126",
+  "name": "Veg Dum Biryani",
+  "veg_type": "veg",
+  "jain_friendly": false,
+  "spice_level": 3,
+  "allergens": [
+   "dairy"
+  ],
+  "price": 180,
+  "prep_minutes": 15,
+  "rating": 4.0
+ },
+ {
+  "id": "D3037",
+  "restaurant_id": "R126",
+  "name": "Paneer Biryani",
+  "veg_type": "veg",
+  "jain_friendly": false,
+  "spice_level": 3,
+  "allergens": [
+   "dairy"
+  ],
+  "price": 200,
+  "prep_minutes": 15,
+  "rating": 4.0
+ },
+ {
+  "id": "D3038",
+  "restaurant_id": "R126",
+  "name": "Chicken Dum Biryani",
+  "veg_type": "nonveg",
+  "jain_friendly": false,
+  "spice_level": 3,
+  "allergens": [
+   "dairy"
+  ],
+  "price": 200,
+  "prep_minutes": 15,
+  "rating": 4.0
+ },
+ {
+  "id": "D3039",
+  "restaurant_id": "R126",
+  "name": "Jain Vegetable Pulao",
+  "veg_type": "veg",
+  "jain_friendly": true,
+  "spice_level": 2,
+  "allergens": [],
+  "price": 190,
+  "prep_minutes": 15,
+  "rating": 4.0
+ },
+ {
+  "id": "D3040",
+  "restaurant_id": "R132",
+  "name": "Besan Ladoo",
+  "veg_type": "veg",
+  "jain_friendly": true,
+  "spice_level": 1,
+  "allergens": [],
+  "price": 90,
+  "prep_minutes": 15,
+  "rating": 4.0
+ },
+ {
+  "id": "D3041",
+  "restaurant_id": "R132",
+  "name": "Fruit Custard Cup",
+  "veg_type": "veg",
+  "jain_friendly": true,
+  "spice_level": 1,
+  "allergens": [
+   "dairy"
+  ],
+  "price": 110,
+  "prep_minutes": 15,
+  "rating": 4.0
+ },
+ {
+  "id": "D3042",
+  "restaurant_id": "R132",
+  "name": "Jaggery Rice Pudding",
+  "veg_type": "veg",
+  "jain_friendly": true,
+  "spice_level": 1,
+  "allergens": [],
+  "price": 100,
+  "prep_minutes": 15,
+  "rating": 4.0
+ }
+]

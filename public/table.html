@@ -1,0 +1,31 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Twiggy Safe Table</title>
+<style>:root{color-scheme:light dark}body{font:16px system-ui;max-width:480px;margin:auto;padding:16px}button,input,select{font:inherit;padding:8px;margin:4px 0}li{margin:6px 0}</style>
+<h2>Join the table</h2>
+<div id="join"><input id="name" placeholder="Your name"> <select id="diet"><option>nonveg</option><option>veg</option><option>jain</option><option>eggetarian</option></select>
+<p>My allergies:</p><div id="al"></div><button id="go">Join</button></div>
+<div id="out"></div>
+<script>
+const code = location.hash.slice(1), $ = (s) => document.querySelector(s);
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`);
+$('#al').innerHTML = ['peanut','tree_nut','dairy','gluten','egg','soy','shellfish','fish','sesame','mustard'].map((a) => `<label><input type="checkbox" value="${a}"> ${a.replace('_', ' ')}</label> `).join('');
+let guest;
+async function call(path, body) {
+  const r = await fetch(`/api/table/${code}${path}`, body && { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });
+  const d = await r.json();
+  if (!r.ok) { alert(d.error.message); throw new Error(d.error.message); }
+  return d;
+}
+function show(d) {
+  $('#out').innerHTML = `<h3>${esc(d.restaurant || 'Cart is empty or already ordered')}</h3><p>Avoiding for everyone: ${esc(d.avoiding.join(', ') || 'nothing')}</p>
+  <ul>${d.items.map((i) => `<li>${i.quantity} × ${esc(i.name)}</li>`).join('')}</ul>
+  <h3>Split · ₹${d.total}</h3><ul>${d.people.map((p) => `<li>${esc(p.name)}: ₹${p.pays}</li>`).join('')}</ul>
+  <h3>Safe for you</h3><ul>${d.menu.map((m) => `<li>${esc(m.name)} · ₹${m.price} <button data-id="${esc(m.id)}">Add</button></li>`).join('')}</ul>`;
+}
+$('#go').onclick = async () => {
+  const d = await call('/join', { name: $('#name').value, diet: $('#diet').value, allergens: [...document.querySelectorAll('#al :checked')].map((x) => x.value) });
+  guest = d.guest_id; $('#join').hidden = true; show(d);
+  setInterval(async () => show(await call(`?guest=${guest}`)), 5000);
+};
+$('#out').onclick = async (e) => { if (e.target.dataset.id) show(await call('/add', { guest_id: guest, dish_id: e.target.dataset.id })); };
+</script>
