@@ -2,8 +2,11 @@
 
 # Twiggy Genie – System Architecture
 
+## 1. Overall System Architecture
+
 ```mermaid
 flowchart TB
+
     subgraph CLIENTS["CLIENT LAYER"]
         B["Browser"]
         C["Claude Desktop"]
@@ -11,67 +14,134 @@ flowchart TB
         H["Hidden Tests"]
     end
 
-    subgraph APP["APPLICATION LAYER"]
-        API["REST API<br/>/api/*"]
-        GENIE["Genie AI Agent<br/>Offline Planner"]
+    subgraph APPLICATION["APPLICATION LAYER"]
+        REST["REST API<br/>/api/*"]
+        GENIE["Genie AI Agent<br/>/api/genie/chat"]
         SSE["Server-Sent Events<br/>/api/events"]
     end
 
-    subgraph MCP["MCP COMMUNICATION"]
-        MCPCLIENT["MCP Client"]
-        MCPSERVER["MCP Server<br/>/mcp"]
+    subgraph MCP_LAYER["MCP COMMUNICATION LAYER"]
+        MCP_CLIENT["MCP Client<br/>User Bearer Token"]
+        MCP_SERVER["MCP Server<br/>/mcp"]
     end
 
-    subgraph CORE["SHARED BUSINESS LOGIC"]
-        ENGINE["core.js<br/>Business Rule Engine"]
-        SAFETY["Safety and Validation"]
-        ORDER["Cart and Order Processing"]
+    subgraph AGENT["GENIE AGENT COMPONENTS"]
+        PLANNER["AI Planner<br/>llm.js / offline.js"]
+        GATE["Confirmation Gate<br/>gate.js"]
     end
 
-    DB[("SQLite Database")]
+    subgraph BUSINESS["SHARED BUSINESS LOGIC"]
+        CORE["core.js<br/>Single Rule Engine"]
+        SAFETY["Safety & Validation"]
+        ORDER["Order Processing & Confirmation"]
+    end
 
-    B --> API
+    subgraph DATABASE["DATABASE LAYER"]
+        DB[("SQLite Database")]
+        USERS["Users & Sessions"]
+        MENU["Restaurants & Dishes"]
+        CART["Carts & Cart Items"]
+        CONFIRM["Order Confirmations"]
+        ORDERS["Orders & Order Events"]
+    end
+
+    B --> REST
     B --> GENIE
     B --> SSE
 
-    C -->|"Bearer Token"| MCPSERVER
-    CUR -->|"Bearer Token"| MCPSERVER
-    H -->|"Bearer Token"| MCPSERVER
+    C -->|"Bearer Token"| MCP_SERVER
+    CUR -->|"Bearer Token"| MCP_SERVER
+    H -->|"Bearer Token"| MCP_SERVER
 
-    GENIE -->|"MCP over HTTP"| MCPCLIENT
-    MCPCLIENT --> MCPSERVER
+    GENIE --> PLANNER
+    PLANNER --> MCP_CLIENT
+    MCP_CLIENT -->|"MCP over HTTP"| MCP_SERVER
+    MCP_CLIENT --> GATE
+    GATE --> MCP_CLIENT
 
-    API --> ENGINE
-    MCPSERVER --> ENGINE
+    REST --> CORE
+    MCP_SERVER --> CORE
 
-    ENGINE --> SAFETY
-    ENGINE --> ORDER
+    CORE --> SAFETY
+    CORE --> ORDER
 
     SAFETY --> DB
     ORDER --> DB
 
-    DB -.->|"Cart and Order Updates"| SSE
+    DB --- USERS
+    DB --- MENU
+    DB --- CART
+    DB --- CONFIRM
+    DB --- ORDERS
+
+    ORDERS -.->|"Order Updates"| SSE
+    CART -.->|"Cart Updates"| SSE
 ```
 
-## Architecture Description
+## 2. Order Confirmation and Security Workflow
 
-1. **Browser Layer:** Users interact with the food-ordering application through the browser.
-2. **Genie AI Agent:** Uses the offline planner to understand food requests without requiring an external LLM API key.
-3. **MCP Layer:** Allows Claude Desktop, Cursor, and hidden tests to communicate with the application using Bearer-token authentication.
-4. **REST API:** Handles authentication, restaurant search, cart management, and order operations.
-5. **Shared Business Logic:** `core.js` centralizes business rules, validation, and order processing.
-6. **Database Layer:** SQLite stores user information, restaurants, dishes, carts, confirmations, and orders.
-7. **Real-Time Communication:** SSE provides cart and order updates to the browser.
+```mermaid
+flowchart TD
 
-## Development Configuration
+    A["User Requests Food"] --> B["Search Restaurants & Dishes"]
 
-- AI Planner: Offline deterministic planner
-- External LLM API Key: Not required
-- Backend: Node.js and Express
-- Database: SQLite
-- MCP Communication: MCP over HTTP
-- Authentication: Bearer Token
-- Real-Time Updates: Server-Sent Events
+    B --> C["Add Items to Cart"]
+
+    C --> D["Preview Order"]
+
+    D --> E["Generate Confirmation ID"]
+
+    E --> F["Store User ID, Cart Hash, Total & Expiry"]
+
+    F --> G["Display Order Preview"]
+
+    G --> H{"User Explicitly Confirms?"}
+
+    H -->|"No"| I["Modify or Clear Cart"]
+
+    I --> D
+
+    H -->|"Yes"| J["Agent Confirmation Gate"]
+
+    J --> K["Validate Confirmation ID"]
+
+    K --> L["Revalidate Cart & Safety Rules"]
+
+    L --> M{"All Valid?"}
+
+    M -->|"No"| N["Reject Order"]
+
+    M -->|"Yes"| O["Execute SQLite Transaction"]
+
+    O --> P["Create Order & Mark Confirmation as Used"]
+
+    P --> Q["Return Order Details"]
+```
+
+## 3. Technology Stack
+
+| Component | Technology |
+|---|---|
+| Frontend | HTML, CSS, JavaScript |
+| Backend | Node.js |
+| Database | SQLite |
+| AI Agent | Genie AI |
+| AI Integration | MCP |
+| Communication | REST API, HTTP, SSE |
+| Authentication | Bearer Token |
+| Security | Confirmation Gate, Cart Hash Validation, Safety Checks |
+| Deployment | Docker, Render |
+
+## 4. Key Architecture Features
+
+- **Shared Business Logic:** `core.js` provides common business rules for REST and MCP operations.
+- **AI-Based Food Ordering:** Genie uses an AI planner and an offline planner to understand food requests.
+- **MCP Integration:** Genie communicates with the MCP server through an MCP client using a Bearer token.
+- **Order Security:** Orders require a valid preview and explicit user confirmation.
+- **Cart Validation:** Cart hash, user identity, confirmation expiry, and replay checks protect the order process.
+- **Database Management:** SQLite stores users, sessions, restaurants, dishes, carts, confirmations, and orders.
+- **Real-Time Updates:** Server-Sent Events communicate cart and order updates to the browser.
+- **Food Safety:** Diet, allergen, dish availability, and restaurant opening-hour checks are performed during order validation.
 
 **One rule engine.** `core.js` holds every business rule. REST, MCP and Genie are thin layers over it, so a guardrail written once protects every client, including assistants we don't control.
 
@@ -99,3 +169,6 @@ Restaurant names/descriptions and dish text pass `screenUntrusted()` before leav
 
 ## One eval failure and what changed
 "order 10 paneer biryanis" built a cart with a different paneer dish. Two causes: the plural "biryanis" did not match dish names, and "order 10" was read as one item. Both were fixed, and any substitute is now announced instead of offered silently.
+
+## A second eval finding: silent substitution
+A sweep of unseen phrasings showed Genie quietly dropping or swapping items ("filter coffee" ignored, "butter naan" matched to a paneer dish). The safety gates were never at risk (nothing was ordered without a preview and a yes, and no allergen or diet rule was broken), but the user was misinformed. Fix: in a multi-item request a part with a word that is on no menu is left out and announced, quantities are read per item, and cuisine-only fallbacks say they are fallbacks.
